@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>沖繩與福岡旅遊方案統整</title>
+  <!-- 載入 Inter 字型與 Tailwind CSS，兼顧中文與數字易讀性 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-900">
+  <!-- 頂部視覺標題區 -->
+  <header class="bg-gradient-to-br from-sky-700 via-sky-600 to-teal-600 text-white shadow-md">
+    <div class="mx-auto max-w-4xl px-4 py-7 sm:px-6 sm:py-9">
+      <div class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium tracking-wide backdrop-blur-sm">
+        <span>2027 旅遊與航班資訊統整</span>
+      </div>
+      <h1 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+        沖繩 × 福岡 行程連結、住宿與航班票價一覽
+      </h1>
+      <p class="mt-2 text-sm leading-relaxed text-sky-50 sm:text-base">
+        以下為您整理的團體／自由行查詢連結、飯店住宿報價，以及各出發日期的來回機票與參考票價，方便手機快速瀏覽與比較。
+      </p>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
+    <!-- 日期標籤切換列（同時篩選住宿與機票） -->
+    <nav
+      aria-label="出發與入住日期篩選"
+      class="sticky top-2 z-20 rounded-2xl border border-slate-200/90 bg-white/95 p-2 shadow-sm backdrop-blur-md"
+    >
+      <div class="grid grid-cols-3 gap-1.5" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-date-filter="all"
+          class="date-tab-btn rounded-xl bg-sky-700 px-3 py-2.5 text-xs font-bold text-white shadow-sm transition sm:text-sm"
+        >
+          全部日期
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-date-filter="2027-04-28"
+          class="date-tab-btn rounded-xl bg-transparent px-3 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 sm:text-sm"
+        >
+          04/28 － 05/02
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-date-filter="2027-06-09"
+          class="date-tab-btn rounded-xl bg-transparent px-3 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 sm:text-sm"
+        >
+          06/09 － 06/13
+        </button>
+      </div>
+    </nav>
+
+    <!-- 第一區：團體與自由行連結 -->
+    <section aria-labelledby="links-heading" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="links-heading" class="text-lg font-bold text-slate-900 sm:text-xl">
+          一、團體與自由行連結
+        </h2>
+        <span class="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-semibold text-sky-800">
+          3 項連結
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+        <!-- 連結 1：沖繩團體 -->
+        <a
+          href="https://www.travel4u.com.tw/group/search/?date_start=2027-04-28&date_end=2027-05-05&keyword=&dep_location_show=%E6%A1%83%E5%9C%92%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4&dep_location=ARP_TPE&q_show=%E7%9F%B3%E5%9E%A3-%E5%AE%AE%E5%8F%A4&q=12&length_start=1&length_end=20"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-md active:scale-[0.99]"
+        >
+          <div>
+            <span class="inline-block rounded-lg bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700">
+              團體行程
+            </span>
+            <h3 class="mt-2.5 text-base font-bold text-slate-900 group-hover:text-sky-700">
+              沖繩團體（北出有走一站免稅）
+            </h3>
+          </div>
+          <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-sky-600">
+            <span>前往查詢行程</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+          </div>
+        </a>
+
+        <!-- 連結 2：福岡團體 -->
+        <a
+          href="https://www.travel4u.com.tw/group/search/?date_start=2027-04-28&date_end=2027-05-05&keyword=%E7%A6%8F%E5%B2%A1&dep_location_show=%E6%A1%83%E5%9C%92%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4&dep_location=ARP_TPE&q_show=%E7%A6%8F%E5%B2%A1-%E5%AE%AE%E5%B4%8E-%E9%B9%BF%E5%85%92%E5%B3%B6-%E4%BD%90%E8%B3%80&q=7&length_start=1&length_end=20"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-md active:scale-[0.99]"
+        >
+          <div>
+            <span class="inline-block rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-700">
+              團體行程
+            </span>
+            <h3 class="mt-2.5 text-base font-bold text-slate-900 group-hover:text-teal-700">
+              福岡團體
+            </h3>
+          </div>
+          <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-teal-600">
+            <span>前往查詢行程</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+          </div>
+        </a>
+
+        <!-- 連結 3：架上福岡自由行套裝 -->
+        <a
+          href="https://www.travel4u.com.tw/group/itinerary/FUK05F31/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md active:scale-[0.99]"
+        >
+          <div>
+            <span class="inline-block rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+              自由行套裝
+            </span>
+            <h3 class="mt-2.5 text-base font-bold text-slate-900 group-hover:text-indigo-700">
+              架上福岡自由行套裝
+            </h3>
+          </div>
+          <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-indigo-600">
+            <span>查看套裝內容</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 第二區：飯店住宿資訊 -->
+    <section aria-labelledby="hotels-heading" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="hotels-heading" class="text-lg font-bold text-slate-900 sm:text-xl">
+          二、飯店住宿資訊
+        </h2>
+        <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
+          4 筆住宿方案（皆不含早餐）
+        </span>
+      </div>
+
+      <!-- 住宿方案 1：2027/04/28 - 2027/05/02 (沖繩) -->
+      <article data-date-group="2027-04-28" class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <div class="flex flex-col justify-between gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-start">
+          <div>
+            <span class="inline-block rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+              沖繩那霸住宿・不含早餐
+            </span>
+            <h3 class="mt-2 text-lg font-bold text-slate-900 sm:text-xl">
+              那霸中央 Spa 社區飯店 (Community &amp; Spa Naha Central Hotel)
+            </h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+              地址：Makishi 2-16-36 Naha Okinawa-ken 900-0013 JP
+            </p>
+          </div>
+          <div class="shrink-0 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-700 sm:text-right">
+            <div class="font-semibold text-slate-900">入住：2027/04/28</div>
+            <div class="mt-0.5 font-semibold text-slate-900">退房：2027/05/02</div>
+            <div class="mt-0.5 text-slate-500">共 4 晚・不含早餐</div>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <!-- 房型 1 -->
+          <div class="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/70 p-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-md bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-800">
+                  房型 1
+                </span>
+                <span class="text-xs font-medium text-emerald-700">
+                  2027/3/15 前可取消
+                </span>
+              </div>
+              <h4 class="mt-2 text-sm font-bold text-slate-900 sm:text-base">
+                客房 (Partial Hollywood Twin 4 Single Beds)
+              </h4>
+              <ul class="mt-2.5 space-y-1 text-xs text-slate-600 sm:text-sm">
+                <li>・入住人數：4 位入住</li>
+                <li>・床型配置：4 張單人床</li>
+                <li>・房間大小：25.0 平方公尺</li>
+                <li>・數量與晚數：4 晚 1 間</li>
+              </ul>
+            </div>
+            <div class="mt-4 border-t border-slate-200/80 pt-3 flex items-baseline justify-between">
+              <span class="text-xs text-slate-500">4 晚 1 間合計</span>
+              <span class="text-lg font-bold text-emerald-700">$49,700</span>
+            </div>
+          </div>
+
+          <!-- 房型 2 -->
+          <div class="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/70 p-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-md bg-teal-100 px-2 py-0.5 text-xs font-semibold text-teal-800">
+                  房型 2
+                </span>
+                <span class="text-xs font-medium text-emerald-700">
+                  2027/3/15 前可取消
+                </span>
+              </div>
+              <h4 class="mt-2 text-sm font-bold text-slate-900 sm:text-base">
+                雙床房 (Partial Hollywood Twin, 3 Single Beds)
+              </h4>
+              <ul class="mt-2.5 space-y-1 text-xs text-slate-600 sm:text-sm">
+                <li>・入住人數：2 位入住</li>
+                <li>・床型配置：3 張單人床</li>
+                <li>・房間大小：25.0 平方公尺</li>
+                <li>・數量與晚數：4 晚共需要 5 間房</li>
+              </ul>
+            </div>
+            <div class="mt-4 border-t border-slate-200/80 pt-3 flex items-baseline justify-between">
+              <span class="text-xs text-slate-500">4 晚 5 間總成本</span>
+              <span class="text-lg font-bold text-teal-700">$193,600</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs leading-relaxed text-amber-900 sm:text-sm">
+          <span class="font-bold">訂房提醒：</span>房間會訂在一起，需確定好才能訂房；2027/3/15 前可取消。
+        </div>
+      </article>
+
+      <!-- 住宿方案 2：2027/06/09 - 2027/06/13 -->
+      <article data-date-group="2027-06-09" class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <div class="flex flex-col justify-between gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-start">
+          <div>
+            <span class="inline-block rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-700">
+              沖繩那霸住宿・不含早餐
+            </span>
+            <h3 class="mt-2 text-lg font-bold text-slate-900 sm:text-xl">
+              那霸中央 Spa 社區飯店 (Community &amp; Spa Naha Central Hotel)
+            </h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+              地址：Makishi 2-16-36 Naha Okinawa-ken 900-0013 JP
+            </p>
+          </div>
+          <div class="shrink-0 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-700 sm:text-right">
+            <div class="font-semibold text-slate-900">入住：2027/06/09</div>
+            <div class="mt-0.5 font-semibold text-slate-900">退房：2027/06/13</div>
+            <div class="mt-0.5 text-slate-500">共 4 晚・不含早餐</div>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <!-- 房型 1 -->
+          <div class="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/70 p-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-md bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-800">
+                  房型 1
+                </span>
+                <span class="text-xs font-medium text-emerald-700">
+                  2027/5/10 前可取消
+                </span>
+              </div>
+              <h4 class="mt-2 text-sm font-bold text-slate-900 sm:text-base">
+                豪華客房, 非吸煙房 (Quadruple Occupancy)
+              </h4>
+              <ul class="mt-2.5 space-y-1 text-xs text-slate-600 sm:text-sm">
+                <li>・入住人數：4 位入住</li>
+                <li>・床型配置：4 張單人床</li>
+                <li>・房間大小：30.0 平方公尺</li>
+                <li>・數量與晚數：4 晚 1 間</li>
+              </ul>
+            </div>
+            <div class="mt-4 border-t border-slate-200/80 pt-3 flex items-baseline justify-between">
+              <span class="text-xs text-slate-500">4 晚 1 間總共</span>
+              <span class="text-lg font-bold text-emerald-700">$49,700</span>
+            </div>
+          </div>
+
+          <!-- 房型 2 -->
+          <div class="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/70 p-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-md bg-teal-100 px-2 py-0.5 text-xs font-semibold text-teal-800">
+                  房型 2
+                </span>
+                <span class="text-xs font-medium text-emerald-700">
+                  2027/3/15 前可取消
+                </span>
+              </div>
+              <h4 class="mt-2 text-sm font-bold text-slate-900 sm:text-base">
+                雙床房 (Partial Hollywood Twin, 3 Single Beds)
+              </h4>
+              <ul class="mt-2.5 space-y-1 text-xs text-slate-600 sm:text-sm">
+                <li>・入住人數：2 位入住</li>
+                <li>・床型配置：3 張單人床</li>
+                <li>・房間大小：25.0 平方公尺</li>
+                <li>・數量與晚數：4 晚共需要 5 間房</li>
+              </ul>
+            </div>
+            <div class="mt-4 border-t border-slate-200/80 pt-3 flex items-baseline justify-between">
+              <span class="text-xs text-slate-500">4 晚 5 間總共</span>
+              <span class="text-lg font-bold text-teal-700">$193,600</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs leading-relaxed text-amber-900 sm:text-sm">
+          <span class="font-bold">訂房提醒：</span>房間會訂在一起，需確定好才能訂房；2027/5/10 前可取消。
+        </div>
+      </article>
+
+      <!-- 住宿方案 3：2027/04/28 - 2027/05/02 (福岡) -->
+      <article data-date-group="2027-04-28" class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <div class="flex flex-col justify-between gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-start">
+          <div>
+            <span class="inline-block rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+              福岡住宿・不含早餐
+            </span>
+            <h3 class="mt-2 text-lg font-bold text-slate-900 sm:text-xl">
+              蒙特利飯店福岡 (Hotel Monterey Fukuoka)
+            </h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+              地址：3-4-13 Watanabedori, Chuo-ku Fukuoka 810-0004 JP
+            </p>
+          </div>
+          <div class="shrink-0 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-700 sm:text-right">
+            <div class="font-semibold text-slate-900">入住：2027/04/28</div>
+            <div class="mt-0.5 font-semibold text-slate-900">退房：2027/05/02</div>
+            <div class="mt-0.5 text-slate-500">共 4 晚・不含早餐</div>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <!-- 房型 1 -->
+          <div class="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/70 p-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-md bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-800">
+                  房型 1
+                </span>
+                <span class="text-xs font-medium text-emerald-700">
+                  2027/4/1 前可取消
+                </span>
+              </div>
+              <h4 class="mt-2 text-sm font-bold text-slate-900 sm:text-base">
+                高級四人房, 非吸煙房 (Superior Room (4 Adults) No Smoking)
+              </h4>
+              <ul class="mt-2.5 space-y-1 text-xs text-slate-600 sm:text-sm">
+                <li>・入住人數：4 位入住</li>
+                <li>・床型配置：4 張單人床</li>
+                <li>・數量與晚數：4 晚 1 間</li>
+              </ul>
+            </div>
+            <div class="mt-4 border-t border-slate-200/80 pt-3 flex items-baseline justify-between">
+              <span class="text-xs text-slate-500">4 晚 1 間總共</span>
+              <span class="text-lg font-bold text-emerald-700">$63,300</span>
+            </div>
+          </div>
+
+          <!-- 房型 2 -->
+          <div class="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/70 p-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-md bg-teal-100 px-2 py-0.5 text-xs font-semibold text-teal-800">
+                  房型 2
+                </span>
+                <span class="text-xs font-medium text-emerald-700">
+                  2027/4/1 前可取消
+                </span>
+              </div>
+              <h4 class="mt-2 text-sm font-bold text-slate-900 sm:text-base">
+                標準雙床房, 非吸煙房
+              </h4>
+              <ul class="mt-2.5 space-y-1 text-xs text-slate-600 sm:text-sm">
+                <li>・入住人數：2 位入住</li>
+                <li>・床型配置：2 張加大單人床</li>
+                <li>・房間大小：24.0 平方公尺</li>
+                <li>・數量與晚數：4 晚共需要 5 間房</li>
+              </ul>
+            </div>
+            <div class="mt-4 border-t border-slate-200/80 pt-3 flex items-baseline justify-between">
+              <span class="text-xs text-slate-500">4 晚 5 間總共</span>
+              <span class="text-lg font-bold text-teal-700">$153,800</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 住宿方案 4：2027/06/09 - 2027/06/13 (福岡) -->
+      <article data-date-group="2027-06-09" class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <div class="flex flex-col justify-between gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-start">
+          <div>
+            <span class="inline-block rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+              福岡住宿・不含早餐
+            </span>
+            <h3 class="mt-2 text-lg font-bold text-slate-900 sm:text-xl">
+              蒙特利飯店福岡 (Hotel Monterey Fukuoka)
+            </h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+              地址：3-4-13 Watanabedori, Chuo-ku Fukuoka 810-0004 JP
+            </p>
+          </div>
+          <div class="shrink-0 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-700 sm:text-right">
+            <div class="font-semibold text-slate-900">入住：2027/06/09</div>
+            <div class="mt-0.5 font-semibold text-slate-900">退房：2027/06/13</div>
+            <div class="mt-0.5 text-slate-500">共 4 晚・不含早餐</div>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <!-- 房型 1 -->
+          <div class="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/70 p-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-md bg-sky-100 px-2 py-0.5 text-xs font-semibold text-sky-800">
+                  房型 1
+                </span>
+                <span class="text-xs font-medium text-emerald-700">
+                  2027/5/1 前可取消
+                </span>
+              </div>
+              <h4 class="mt-2 text-sm font-bold text-slate-900 sm:text-base">
+                高級四人房, 非吸煙房 (Superior Room (4 Adults) No Smoking)
+              </h4>
+              <ul class="mt-2.5 space-y-1 text-xs text-slate-600 sm:text-sm">
+                <li>・入住人數：4 位入住</li>
+                <li>・床型配置：4 張單人床</li>
+                <li>・數量與晚數：4 晚 1 間</li>
+              </ul>
+            </div>
+            <div class="mt-4 border-t border-slate-200/80 pt-3 flex items-baseline justify-between">
+              <span class="text-xs text-slate-500">4 晚 1 間總共</span>
+              <span class="text-lg font-bold text-emerald-700">$48,600</span>
+            </div>
+          </div>
+
+          <!-- 房型 2 -->
+          <div class="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/70 p-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-md bg-teal-100 px-2 py-0.5 text-xs font-semibold text-teal-800">
+                  房型 2
+                </span>
+                <span class="text-xs font-medium text-emerald-700">
+                  2027/5/1 前可取消
+                </span>
+              </div>
+              <h4 class="mt-2 text-sm font-bold text-slate-900 sm:text-base">
+                標準雙床房, 非吸煙房
+              </h4>
+              <ul class="mt-2.5 space-y-1 text-xs text-slate-600 sm:text-sm">
+                <li>・入住人數：2 位入住</li>
+                <li>・床型配置：2 張加大單人床</li>
+                <li>・房間大小：24.0 平方公尺</li>
+                <li>・數量與晚數：4 晚共需要 5 間房</li>
+              </ul>
+            </div>
+            <div class="mt-4 border-t border-slate-200/80 pt-3 flex items-baseline justify-between">
+              <span class="text-xs text-slate-500">4 晚 5 間總共</span>
+              <span class="text-lg font-bold text-teal-700">$112,000</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 第三區：航班與票價資訊（依出發日期分組） -->
+    <section aria-labelledby="flights-heading" class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="flights-heading" class="text-lg font-bold text-slate-900 sm:text-xl">
+          三、航班與票價資訊
+        </h2>
+        <span class="text-xs text-slate-500">
+          皆含行李／機上餐，價格為每人參考票價
+        </span>
+      </div>
+
+      <!-- 2027/04/28 － 2027/05/02 出發 -->
+      <div data-date-group="2027-04-28" class="space-y-4">
+        <div class="flex items-center gap-2.5 rounded-xl bg-sky-50 px-4 py-2.5 border border-sky-200/80">
+          <span class="h-2.5 w-2.5 rounded-full bg-sky-600"></span>
+          <h3 class="text-sm font-bold text-sky-950 sm:text-base">
+            2027/04/28 － 2027/05/02 出發（4 筆航班）
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <!-- 4. 桃園－沖繩 來回 (04/28-05/02) -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                    桃園出發
+                  </span>
+                  <h4 class="mt-1.5 text-base font-bold text-slate-900">
+                    桃園－沖繩 來回機票
+                  </h4>
+                  <p class="mt-0.5 text-xs text-slate-500">
+                    中華航空 CI-122 / CI-121・經濟艙 L
+                  </p>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg font-bold text-sky-700 sm:text-xl">
+                    $11,790
+                  </div>
+                  <div class="text-[11px] text-slate-500">元／位</div>
+                </div>
+              </div>
+
+              <div class="mt-4 space-y-2.5 rounded-xl bg-slate-50 p-3 text-xs sm:text-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-semibold text-sky-700">去程 2027/04/28</span>
+                  <span class="font-medium text-slate-800">17:05 桃園 (TPE) → 19:45 沖繩那霸 (OKA)</span>
+                </div>
+                <div class="border-t border-slate-200/70 pt-2 flex flex-col gap-0.5">
+                  <span class="font-semibold text-teal-700">回程 2027/05/02</span>
+                  <span class="font-medium text-slate-800">11:55 沖繩那霸 (OKA) → 12:30 桃園 (TPE)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+              <span>含行李 / 機上餐</span>
+              <span>票價浮動，以開票為準</span>
+            </div>
+          </article>
+
+          <!-- 5. 桃園－福岡 來回 (04/28-05/02) -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                    桃園出發
+                  </span>
+                  <h4 class="mt-1.5 text-base font-bold text-slate-900">
+                    桃園－福岡 來回機票
+                  </h4>
+                  <p class="mt-0.5 text-xs text-slate-500">
+                    中華航空 CI-110 / CI-117・經濟艙 H
+                  </p>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg font-bold text-sky-700 sm:text-xl">
+                    $18,600
+                  </div>
+                  <div class="text-[11px] text-slate-500">元／位</div>
+                </div>
+              </div>
+
+              <div class="mt-4 space-y-2.5 rounded-xl bg-slate-50 p-3 text-xs sm:text-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-semibold text-sky-700">去程 2027/04/28</span>
+                  <span class="font-medium text-slate-800">06:50 桃園 (TPE) → 09:55 福岡 (FUK)</span>
+                </div>
+                <div class="border-t border-slate-200/70 pt-2 flex flex-col gap-0.5">
+                  <span class="font-semibold text-teal-700">回程 2027/05/02</span>
+                  <span class="font-medium text-slate-800">21:00 福岡 (FUK) → 22:30 桃園 (TPE)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+              <span>含行李 / 機上餐</span>
+              <span>票價浮動，以開票為準</span>
+            </div>
+          </article>
+
+          <!-- 6. 高雄－沖繩 來回 (04/28-05/02) -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+                    高雄出發
+                  </span>
+                  <h4 class="mt-1.5 text-base font-bold text-slate-900">
+                    高雄－沖繩 來回機票
+                  </h4>
+                  <p class="mt-0.5 text-xs text-slate-500">
+                    中華航空 CI-132 / CI-133・去 L / 回 N
+                  </p>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg font-bold text-sky-700 sm:text-xl">
+                    $13,500
+                  </div>
+                  <div class="text-[11px] text-slate-500">元／位</div>
+                </div>
+              </div>
+
+              <div class="mt-4 space-y-2.5 rounded-xl bg-slate-50 p-3 text-xs sm:text-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-semibold text-sky-700">去程 2027/04/28</span>
+                  <span class="font-medium text-slate-800">15:55 高雄 (KHH) → 18:45 沖繩那霸 (OKA)</span>
+                </div>
+                <div class="border-t border-slate-200/70 pt-2 flex flex-col gap-0.5">
+                  <span class="font-semibold text-teal-700">回程 2027/05/02</span>
+                  <span class="font-medium text-slate-800">19:45 沖繩那霸 (OKA) → 20:30 高雄 (KHH)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+              <span>含行李 / 機上餐</span>
+              <span>票價浮動，以開票為準</span>
+            </div>
+          </article>
+
+          <!-- 7. 高雄－福岡 來回 (04/28-05/02) -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+                    高雄出發
+                  </span>
+                  <h4 class="mt-1.5 text-base font-bold text-slate-900">
+                    高雄－福岡 來回機票
+                  </h4>
+                  <p class="mt-0.5 text-xs text-slate-500">
+                    長榮航空 BR-120 / BR-119・去 V / 回 Q
+                  </p>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg font-bold text-sky-700 sm:text-xl">
+                    $20,500
+                  </div>
+                  <div class="text-[11px] text-slate-500">元／位</div>
+                </div>
+              </div>
+
+              <div class="mt-4 space-y-2.5 rounded-xl bg-slate-50 p-3 text-xs sm:text-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-semibold text-sky-700">去程 2027/04/28</span>
+                  <span class="font-medium text-slate-800">15:30 高雄 (KHH) → 19:20 福岡 (FUK)</span>
+                </div>
+                <div class="border-t border-slate-200/70 pt-2 flex flex-col gap-0.5">
+                  <span class="font-semibold text-teal-700">回程 2027/05/02</span>
+                  <span class="font-medium text-slate-800">20:20 福岡 (FUK) → 22:10 高雄 (KHH)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+              <span>含行李 / 機上餐</span>
+              <span>票價浮動，以開票為準</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 2027/06/09 － 2027/06/13 出發 -->
+      <div data-date-group="2027-06-09" class="space-y-4 pt-2">
+        <div class="flex items-center gap-2.5 rounded-xl bg-teal-50 px-4 py-2.5 border border-teal-200/80">
+          <span class="h-2.5 w-2.5 rounded-full bg-teal-600"></span>
+          <h3 class="text-sm font-bold text-teal-950 sm:text-base">
+            2027/06/09 － 2027/06/13 出發（4 筆航班）
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <!-- 8. 桃園－沖繩 來回 (06/09-06/13) -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                    桃園出發
+                  </span>
+                  <h4 class="mt-1.5 text-base font-bold text-slate-900">
+                    桃園－沖繩 來回機票
+                  </h4>
+                  <p class="mt-0.5 text-xs text-slate-500">
+                    中華航空 CI-122 / CI-121・經濟艙 L
+                  </p>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg font-bold text-teal-700 sm:text-xl">
+                    $11,300
+                  </div>
+                  <div class="text-[11px] text-slate-500">元／位</div>
+                </div>
+              </div>
+
+              <div class="mt-4 space-y-2.5 rounded-xl bg-slate-50 p-3 text-xs sm:text-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-semibold text-sky-700">去程 2027/06/09</span>
+                  <span class="font-medium text-slate-800">17:05 桃園 (TPE) → 19:45 沖繩那霸 (OKA)</span>
+                </div>
+                <div class="border-t border-slate-200/70 pt-2 flex flex-col gap-0.5">
+                  <span class="font-semibold text-teal-700">回程 2027/06/13</span>
+                  <span class="font-medium text-slate-800">11:55 沖繩那霸 (OKA) → 12:30 桃園 (TPE)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+              <span>含行李 / 機上餐</span>
+              <span>票價浮動，以開票為準</span>
+            </div>
+          </article>
+
+          <!-- 9. 桃園－福岡 來回 (06/09-06/13) -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                    桃園出發
+                  </span>
+                  <h4 class="mt-1.5 text-base font-bold text-slate-900">
+                    桃園－福岡 來回機票
+                  </h4>
+                  <p class="mt-0.5 text-xs text-slate-500">
+                    中華航空 CI-110 / CI-117・去 R / 回 H
+                  </p>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg font-bold text-teal-700 sm:text-xl">
+                    $19,500
+                  </div>
+                  <div class="text-[11px] text-slate-500">元／位</div>
+                </div>
+              </div>
+
+              <div class="mt-4 space-y-2.5 rounded-xl bg-slate-50 p-3 text-xs sm:text-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-semibold text-sky-700">去程 2027/06/09</span>
+                  <span class="font-medium text-slate-800">06:50 桃園 (TPE) → 09:55 福岡 (FUK)</span>
+                </div>
+                <div class="border-t border-slate-200/70 pt-2 flex flex-col gap-0.5">
+                  <span class="font-semibold text-teal-700">回程 2027/06/13</span>
+                  <span class="font-medium text-slate-800">21:00 福岡 (FUK) → 22:30 桃園 (TPE)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+              <span>含行李 / 機上餐</span>
+              <span>票價浮動，以開票為準</span>
+            </div>
+          </article>
+
+          <!-- 10. 高雄－沖繩 來回 (06/09-06/13) -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+                    高雄出發
+                  </span>
+                  <h4 class="mt-1.5 text-base font-bold text-slate-900">
+                    高雄－沖繩 來回機票
+                  </h4>
+                  <p class="mt-0.5 text-xs text-slate-500">
+                    中華航空 CI-132 / CI-133・去 H / 回 L
+                  </p>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg font-bold text-teal-700 sm:text-xl">
+                    $12,900
+                  </div>
+                  <div class="text-[11px] text-slate-500">元／位</div>
+                </div>
+              </div>
+
+              <div class="mt-4 space-y-2.5 rounded-xl bg-slate-50 p-3 text-xs sm:text-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-semibold text-sky-700">去程 2027/06/09</span>
+                  <span class="font-medium text-slate-800">15:55 高雄 (KHH) → 18:45 沖繩那霸 (OKA)</span>
+                </div>
+                <div class="border-t border-slate-200/70 pt-2 flex flex-col gap-0.5">
+                  <span class="font-semibold text-teal-700">回程 2027/06/13</span>
+                  <span class="font-medium text-slate-800">19:45 沖繩那霸 (OKA) → 20:30 高雄 (KHH)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+              <span>含行李 / 機上餐</span>
+              <span>票價浮動，以開票為準</span>
+            </div>
+          </article>
+
+          <!-- 11. 高雄－福岡 來回 (06/09-06/13) -->
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+                    高雄出發
+                  </span>
+                  <h4 class="mt-1.5 text-base font-bold text-slate-900">
+                    高雄－福岡 來回機票
+                  </h4>
+                  <p class="mt-0.5 text-xs text-slate-500">
+                    長榮航空 BR-120 / BR-119・去 S / 回 Q
+                  </p>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg font-bold text-teal-700 sm:text-xl">
+                    $21,400
+                  </div>
+                  <div class="text-[11px] text-slate-500">元／位</div>
+                </div>
+              </div>
+
+              <div class="mt-4 space-y-2.5 rounded-xl bg-slate-50 p-3 text-xs sm:text-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-semibold text-sky-700">去程 2027/06/09</span>
+                  <span class="font-medium text-slate-800">15:30 高雄 (KHH) → 19:20 福岡 (FUK)</span>
+                </div>
+                <div class="border-t border-slate-200/70 pt-2 flex flex-col gap-0.5">
+                  <span class="font-semibold text-teal-700">回程 2027/06/13</span>
+                  <span class="font-medium text-slate-800">20:20 福岡 (FUK) → 22:10 高雄 (KHH)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+              <span>含行李 / 機上餐</span>
+              <span>票價浮動，以開票為準</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四區：票價與開票提醒 -->
+    <section aria-labelledby="notice-heading" class="rounded-2xl border border-amber-200 bg-amber-50/90 p-4 shadow-sm sm:p-6">
+      <h2 id="notice-heading" class="text-base font-bold text-amber-950 sm:text-lg">
+        四、票價與開票提醒
+      </h2>
+      <ul class="mt-3 space-y-2 text-sm leading-relaxed text-amber-900">
+        <li class="flex items-start gap-2">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600"></span>
+          <span>票價和稅金可能會發生變化。</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600"></span>
+          <span>票價隨時間浮動，訂位後若非立即付款成功開票，若遇票價變動恕不另行通知，以開票當下航空公司計價之票價為準。</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
+    <div class="mx-auto max-w-4xl px-4">
+      以上資訊僅供參考，實際行程、機位與票價請以訂位與開票當下系統公告為準。
+    </div>
+  </footer>
+
+  <!-- 日期標籤切換邏輯：同步篩選住宿與機票區塊 -->
+  <script>
+    (function () {
+      try {
+        const tabButtons = document.querySelectorAll('.date-tab-btn');
+        const dateGroups = document.querySelectorAll('[data-date-group]');
+
+        if (!tabButtons.length || !dateGroups.length) return;
+
+        function setActiveDate(selectedDate) {
+          // 更新標籤按鈕的選中樣式與無障礙屬性
+          tabButtons.forEach((btn) => {
+            const isSelected = btn.getAttribute('data-date-filter') === selectedDate;
+            btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+
+            if (isSelected) {
+              btn.classList.remove('bg-transparent', 'text-slate-600', 'font-semibold', 'hover:bg-slate-100', 'hover:text-slate-900');
+              btn.classList.add('bg-sky-700', 'text-white', 'font-bold', 'shadow-sm');
+            } else {
+              btn.classList.remove('bg-sky-700', 'text-white', 'font-bold', 'shadow-sm');
+              btn.classList.add('bg-transparent', 'text-slate-600', 'font-semibold', 'hover:bg-slate-100', 'hover:text-slate-900');
+            }
+          });
+
+          // 依選擇的日期顯示或隱藏住宿與航班內容
+          dateGroups.forEach((group) => {
+            const groupDate = group.getAttribute('data-date-group');
+            const shouldShow = selectedDate === 'all' || groupDate === selectedDate;
+            group.classList.toggle('hidden', !shouldShow);
+          });
+        }
+
+        tabButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetDate = btn.getAttribute('data-date-filter');
+            setActiveDate(targetDate);
+          });
+        });
+      } catch (err) {
+        console.error('日期標籤切換初始化失敗：', err);
+      }
+    })();
+  </script>
+</body>
+</html>
